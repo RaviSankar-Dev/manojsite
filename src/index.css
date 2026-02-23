@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-gray-900 transition-colors duration-300 overflow-x-hidden;
+    @apply dark:bg-navy-950 dark:text-gray-100;
+    font-family: 'Inter', 'Outfit', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-glass;
+    @apply dark:bg-navy-900/40 dark:border-white/10 dark:shadow-none;
+  }
+
+  .glass-dark {
+    @apply bg-navy-900/60 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+
+  .btn-premium {
+    @apply px-8 py-3 rounded-2xl font-bold transition-all duration-300;
+    @apply flex items-center justify-center gap-2 relative overflow-hidden;
+    @apply hover:scale-[1.02] active:scale-[0.98] shadow-premium hover:shadow-2xl;
+  }
+
+  .heading-hero {
+    @apply text-5xl md:text-8xl font-black tracking-tight leading-[0.95];
+  }
+
+  .card-premium {
+    @apply bg-white dark:bg-navy-900 rounded-[2rem] p-8 border border-gray-100 dark:border-navy-800 shadow-sm hover:shadow-premium transition-all duration-500;
+  }
+}
+
+.bg-animated-gradient {
+  background: linear-gradient(-45deg, #f0f7ff, #e0effe, #bae0fd, #ffffff);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+.dark .bg-animated-gradient {
+  background: linear-gradient(-45deg, #10162c, #141b35, #1e2950, #10162c);
+  background-size: 400% 400%;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-border {
+  background-size: 200% auto;
+  animation: border-flow 4s linear infinite;
+}
+
+@keyframes border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-navy-800 rounded-full hover:bg-primary-400;
+}
